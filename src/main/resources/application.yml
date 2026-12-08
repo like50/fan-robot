@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: fan-robot
+  profiles:
+    # 本地开发使用 application-local.yml（已 gitignore，不会入库）
+    # 生产部署通过环境变量注入
+    active: ${SPRING_PROFILES_ACTIVE:local}
+
+# MCP 服务凭据：URL 含 key，只放空占位，真实值在 application-local.yml
+mcp:
+  servers: []
+
+# 钉钉应用配置：只放占位，真实值通过环境变量或 application-local.yml 注入
+dingtalk:
+  app-key: ${DINGTALK_APP_KEY:}
+  app-secret: ${DINGTALK_APP_SECRET:}
+  robot-code: ${DINGTALK_ROBOT_CODE:}
+
+# 大模型配置（Anthropic 兼容协议）：api-key 只通过环境变量或 application-local.yml 注入
+llm:
+  base-url: ${LLM_BASE_URL:https://api.xiaomimimo.com/anthropic}
+  api-key: ${LLM_API_KEY:}
+  model: ${LLM_MODEL:mimo-v2.6-pro}
+  max-tokens: ${LLM_MAX_TOKENS:2048}
+  # 0.4：办公问答场景，偏稳定准确（0.7 偏发散）
+  temperature: ${LLM_TEMPERATURE:0.4}
+
+logging:
+  level:
+    com.fan.robot: INFO

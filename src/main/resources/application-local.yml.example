@@ -1,0 +1,24 @@
+# 复制本文件为 application-local.yml 后填入真实配置
+# application-local.yml 已被 gitignore，不会提交到仓库
+dingtalk:
+  app-key: 填入钉钉应用appKey
+  app-secret: 填入钉钉应用appSecret
+  robot-code: 填入机器人robotCode
+
+# 大模型配置：三项都在这里配（覆盖 application.yml 中的默认值）
+llm:
+  # 模型网关地址（Anthropic 兼容格式）
+  # 密钥（必填）
+  api-key: 填入大模型APIKey
+  # 模型名称，默认 mimo-v2.6-pro
+  # model: mimo-v2.6-pro
+  # 其他可选项（有默认值，通常不用改）
+  # max-tokens: 2048
+  # temperature: 0.7
+
+# MCP 服务凭据（URL 含 key，按钉钉 sender_id 匹配用户；新增用户/续 key 后重启生效）
+mcp:
+  servers:
+    - user-id: "填入钉钉sender_id"
+      log-url: "https://mcp-gw.dingtalk.com/server/<日志服务id>?key=<apiKey>"
+      doc-url: "https://mcp-gw.dingtalk.com/server/<文档服务id>?key=<apiKey>"

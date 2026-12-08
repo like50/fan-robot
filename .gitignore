@@ -1,0 +1,30 @@
+# IDE
+.idea/
+*.iml
+
+# Build
+target/
+*.class
+
+# 敏感配置（真实密钥只放在本地/环境变量）
+**/application-local.yml
+**/application-local.yaml
+.env
+.env.*
+secrets/
+
+# 运行时数据（数据库、下载的文件等）
+data/
+*.db
+*.sqlite
+
+# 日志
+logs/
+*.log
+
+# Demo 参考代码（不入库）
+demo/
+
+# OS
+.DS_Store
+Thumbs.db
